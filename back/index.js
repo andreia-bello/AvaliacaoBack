@@ -1,9 +1,12 @@
 import express from 'express'
+import cors from 'cors'               // <- novo
 
 import db from "./repository/index.js"
 
 const app = express()
+app.use(cors())                       // <- novo
 app.use(express.json())
+
 
 // POST - Cadastrar tarefa
 app.post("/api/v1/tarefa", (req, res) => {
